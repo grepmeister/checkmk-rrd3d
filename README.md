@@ -5,11 +5,11 @@
 ### TL;DR
 
 IF you are not shy just run this at the site user prompt `OMD[mysite]:~$`
-```bash
 
-```
+```bash
 wget -c https://github.com/grepmeister/checkmk-rrd3d/raw/refs/heads/main/rrd_3d-2.0.4.mkp
 mkp enable $( mkp add rrd_3d-2.0.4.mkp )
+```
 
 ### Deep dive
 
