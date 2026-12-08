@@ -1,5 +1,8 @@
 
 # RRD 3D - Checkmk knows when you'd better not go to the gym.
+
+<p align="left"><img src="img/rrd3d.svg" alt="RRD metric in Checkmk"></p>
+
 My employer is generous enough to (partially) cover the cost of my gym membership.\
 Unfortunately, the gym is often too crowded for my taste.\
 There is an API that lets you query how full the gym is.
@@ -35,14 +38,14 @@ I let claude to some coding for me and his is the result:
 -->
 
 
-I then asked the LLM Claude to marry Checkmk's autocompletion and metric endpoints with Plotly.\
+I then asked the LLM Claude to marry Checkmk's autocompletion and metric endpoints with Plotly.
 
 Special thanks to Doctore74, who encouraged me to just let Claude do its thing.\
-In other words: my ideas and instructions, but the code is 100% Claude's.\
+In other words: my ideas and instructions, but the code is 100% Claude's.
 
 LGTM – looks good to me.\
 Works for me.\
-Use at your own risk.\
+Use at your own risk.
 
 Download [rrd_3d-2.0.4.mkp](./rrd_3d-2.0.4.mkp)   
 
@@ -67,6 +70,5 @@ in it under their own licenses (MIT, 3-Clause BSD); see htdocs/plotly-4.1.1.LICE
 
 Note: the page and the action are legacy GUI plug-ins (plugins/pages, plugins/icons) using internal Checkmk interfaces; "Analyze configuration" lists them as a warning.
 
-<p align="left"><img src="img/rrd3d.svg" alt="RRD metric in Checkmk"></p>
 
 -->
