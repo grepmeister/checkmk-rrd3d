@@ -1,12 +1,22 @@
-
 # RRD 3D - Checkmk knows when you'd better not go to the gym.
 
 <p align="left"><img src="img/rrd3d.svg" alt="RRD metric in Checkmk"></p>
 
+### TL;DR
+
+IF you are not shy just run this at the site user prompt `OMD[mysite]:~$`
+```bash
+
+```
+wget -c https://github.com/grepmeister/checkmk-rrd3d/raw/refs/heads/main/rrd_3d-2.0.4.mkp
+mkp enable $( mkp add rrd_3d-2.0.4.mkp )
+
+### Deep dive
+
+
 My employer is generous enough to (partially) cover the cost of my gym membership.\
 Unfortunately, the gym is often too crowded for my taste.\
 There is an API that lets you query how full the gym is.
-
 
 So I started monitoring it, with Checkmk of course.
 <p align="left"><img src="img/00-rrd-metric.png" alt="RRD metric in Checkmk"></p>
@@ -38,14 +48,14 @@ I let claude to some coding for me and his is the result:
 -->
 
 
-I then asked the LLM Claude to marry Checkmk's autocompletion and metric endpoints with Plotly.
+I then asked the LLM Claude to marry Checkmk's autocompletion and metric endpoints with plotly.
 
 Special thanks to Doctore74, who encouraged me to just let Claude do its thing.\
 In other words: my ideas and instructions, but the code is 100% Claude's.
 
-LGTM – looks good to me.\
-Works for me.\
-Use at your own risk.
+> [!WARNING]
+> 100% VIBE coded by claude code.
+> Works for me and looks good to me (LGTM) but use at your own risk.
 
 Download [rrd_3d-2.0.4.mkp](./rrd_3d-2.0.4.mkp)   
 
