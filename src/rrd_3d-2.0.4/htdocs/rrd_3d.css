@@ -1,0 +1,356 @@
+/*
+  rrd_3d.css – styles of the Checkmk page "RRD 3D"
+  (/<site>/check_mk/rrd_three_d.py, see plugins/pages/rrd_3d.py).
+
+  Fonts, title bar, page menu and the page background come from Checkmk itself.
+  This file is only loaded on this page. Apart from a more compact Checkmk header,
+  everything here is limited to <div id="rrd-3d">. Colours are CSS variables with one set per Checkmk theme:
+  the light theme "facelift" (default below) and the dark theme "modern-dark"
+  (Checkmk sets <body data-theme="...">). rrd_3d.js reads --text, --page-bg and
+  --grid for the charts.
+*/
+
+/* ---- Compact Checkmk header (this file is only loaded on this page) ----
+   Breadcrumb and title in one line, smaller title, less space below the menu bar.
+   The last breadcrumb entry is this page itself, the title follows right after
+   it, so it is hidden: "Monitor > RRD 3D".
+   "body div#…" so these rules win over Checkmk's own "div#top_heading div.titlebar". */
+body div#top_heading div.titlebar {
+  height: auto;                           /* Checkmk sets a fixed height */
+  padding-top: 4px;
+}
+
+body div#top_heading div.titlebar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+}
+
+body div#top_heading div.titlebar .breadcrumb > a:last-child {
+  display: none;
+}
+
+body div#top_heading div.titlebar a.title {
+  margin: 0;
+  font-size: 14px;
+}
+
+body div#top_heading table#page_menu_bar {
+  padding-bottom: 2px;
+}
+
+/* ---- colours: light theme (facelift) ---- */
+#rrd-3d {
+  --page-bg: #f9f9ff;        /* page background (also the chart background) */
+  --text: #1e262e;           /* normal text */
+  --text-muted: #6b7680;     /* secondary text */
+  --field-bg: #e0e0e4;       /* inputs and buttons */
+  --header-bg: #e8e8ee;      /* group header bars */
+  --popup-bg: #ffffff;       /* suggestion list */
+  --border: #7e8a95;         /* button border */
+  --grid: #c8ccd2;           /* grid lines of the 3D chart */
+  --accent: #13d389;         /* Checkmk green */
+  --error: #d01e1e;
+}
+
+/* ---- colours: dark theme (modern-dark) ---- */
+body[data-theme="modern-dark"] #rrd-3d {
+  --page-bg: #1c2228;
+  --text: #ffffff;
+  --text-muted: #a4adb6;
+  --field-bg: #3c4650;
+  --header-bg: #2e3842;
+  --popup-bg: #2e3842;
+  --border: #7e8a95;
+  --grid: #4a5560;
+  --accent: #13d389;
+  --error: #ff5050;
+}
+
+#rrd-3d {
+  color: var(--text);
+}
+
+/* Grey bar with bold text, like Checkmk's "group header" above tables */
+#rrd-3d .group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 6px 8px 4px;
+  font-weight: 700;
+  background: var(--header-bg);
+}
+
+#rrd-3d .group-body {
+  padding: 8px;
+}
+
+/* "↓ Jump to heatmap" next to the Refresh button */
+#rrd-3d #jump-link {
+  color: var(--text);
+  font-weight: 500;
+}
+
+#rrd-3d #jump-link[hidden] {
+  display: none;
+}
+
+/* --- the three text fields, side by side, label above each --- */
+#rrd-3d .fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+#rrd-3d .field {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  min-width: 0;
+}
+
+#rrd-3d .field > label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+/* --- inputs: filled, rounded, no border (Checkmk style) --- */
+#rrd-3d input[type=text],
+#rrd-3d input[type=number] {
+  box-sizing: border-box;
+  height: 21px;
+  margin: 0;
+  padding: 3px 6px;
+  font: inherit;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 0;
+  border-radius: 4px;
+}
+
+#rrd-3d input[type=text]:focus,
+#rrd-3d input[type=number]:focus {
+  outline: 1px solid var(--accent);
+}
+
+#rrd-3d input:disabled {
+  opacity: .5;
+}
+
+#rrd-3d input::placeholder {
+  color: var(--text-muted);
+}
+
+/* --- buttons: bold, letter spacing, thin border (Checkmk style) --- */
+#rrd-3d .rrd-3d-button,
+#rrd-3d .switch button {
+  margin: 0;
+  padding: 2px 10px;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#rrd-3d .rrd-3d-button:hover,
+#rrd-3d .switch button:hover {
+  border-color: var(--text);
+}
+
+/* --- text field with suggestion list ("combobox") --- */
+#rrd-3d .combo {
+  position: relative;
+}
+
+#rrd-3d .combo input {
+  width: 100%;
+  padding-right: 22px;                    /* room on the right for the × button */
+}
+
+#rrd-3d .combo .clear {                    /* the × button inside the field */
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#rrd-3d .combo .clear:hover {
+  color: var(--text);
+}
+
+#rrd-3d .combo .clear[hidden] {
+  display: none;
+}
+
+#rrd-3d .combo ul {                        /* the suggestion list, like a Checkmk popup */
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 16rem;
+  margin: 2px 0 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--popup-bg);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+
+#rrd-3d .combo ul[hidden] {
+  display: none;
+}
+
+#rrd-3d .combo li {
+  margin: 0;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+#rrd-3d .combo li[aria-selected="true"],
+#rrd-3d .combo li:hover {
+  background: var(--header-bg);
+}
+
+#rrd-3d .combo li.empty {
+  color: var(--text-muted);
+  cursor: default;
+  background: none;
+}
+
+#rrd-3d .combo li .id {                    /* metric id next to its title */
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+
+/* --- messages under fields and above the charts --- */
+#rrd-3d .msg {
+  margin-top: 3px;
+  color: var(--text-muted);
+}
+
+#rrd-3d .msg:empty {
+  display: none;
+}
+
+#rrd-3d .msg.error {
+  color: var(--error);
+}
+
+/* --- data area: header bar with summary, ribbon switch, charts --- */
+#rrd-3d #data {
+  margin-top: 16px;
+}
+
+#rrd-3d #data[hidden] {
+  display: none;
+}
+
+#rrd-3d #data-summary {
+  font-weight: 400;
+}
+
+#rrd-3d #data-summary strong {
+  font-weight: 700;
+}
+
+/* --- controls row: ribbon switch and count slider --- */
+#rrd-3d .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+#rrd-3d .controls > label,
+#rrd-3d .controls > .label {
+  font-weight: 500;
+}
+
+#rrd-3d .controls input[type=range] {
+  width: 200px;
+  max-width: 50vw;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#rrd-3d .controls input[type=number] {
+  width: 50px;
+}
+
+/* Day / Week / Month switch: three joined buttons, the pressed one is dark */
+#rrd-3d .switch {
+  display: inline-flex;
+  margin-right: 14px;
+}
+
+#rrd-3d .switch button {
+  border-radius: 0;
+}
+
+#rrd-3d .switch button + button {
+  border-left: 0;
+}
+
+#rrd-3d .switch button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+#rrd-3d .switch button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+#rrd-3d .switch button[aria-pressed="true"] {
+  color: var(--page-bg);
+  background: var(--text);
+  border-color: var(--text);
+}
+
+#rrd-3d .switch button:focus-visible {
+  outline: 1px solid var(--accent);
+}
+
+/* --- charts --- */
+/* Plotly writes each line of a multi-line text (hover box, legend title) as
+   <tspan class="line">. Checkmk's theme has "svg .line { fill: none !important }"
+   for its own graphs, which made these texts invisible. Give them back the colour
+   of their <text> element. */
+#rrd-3d svg text tspan.line {
+  fill: inherit !important;
+}
+
+#rrd-3d #fence {
+  width: 100%;
+  height: 70vh;
+  min-height: 420px;
+}
+
+#rrd-3d #heatmap,
+#rrd-3d #heatbar {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#rrd-3d #fence[hidden],
+#rrd-3d #heatmap[hidden],
+#rrd-3d #heatbar[hidden] {
+  display: none;
+}
